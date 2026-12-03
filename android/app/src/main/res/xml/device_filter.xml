@@ -14,4 +14,7 @@
     <!-- Other supported variants -->
     <usb-device vendor-id="0x045C" product-id="0x014A" />
     <usb-device vendor-id="0x045C" product-id="0x02AA" />
+
+    <!-- Philips MCE eHome IR transceiver (OVU412000/00, 0471:060C) -->
+    <usb-device vendor-id="0x0471" product-id="0x060C" />
 </resources>

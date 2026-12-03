@@ -79,6 +79,7 @@ class MainActivity : FlutterActivity() {
     private var usbResumeOpen: UsbResumeOpen? = null
     internal class UsbLearningOperation {
         @Volatile var cancelled = false
+        @Volatile var learner: UsbLearnerSession? = null
         val cancellationResults = mutableListOf<MethodChannel.Result>()
     }
     @Volatile private var usbLearningOperation: UsbLearningOperation? = null
@@ -226,12 +227,21 @@ class MainActivity : FlutterActivity() {
         val disc = usbDiscovery
         val mgr = usbManager
         val dev = try {
-            disc?.scanSupported()?.firstOrNull()
+            disc?.scanSupported()?.firstOrNull { UsbDeviceFilter.canTransmit(it) }
         } catch (_: Throwable) {
             null
         }
+        val hasReceiveOnly = try {
+            disc?.scanSupported()?.any { !UsbDeviceFilter.canTransmit(it) && UsbDeviceFilter.canLearn(it) } == true
+        } catch (_: Throwable) {
+            false
+        }
 
         when {
+            dev == null && hasReceiveOnly -> setUsbState(
+                UsbAvailabilityState.NO_DEVICE,
+                "A USB IR receiver is attached, but this device does not support USB IR transmit."
+            )
             dev == null -> setUsbState(UsbAvailabilityState.NO_DEVICE, "No supported USB IR dongle is attached.")
             usbTransmitter != null -> setUsbState(UsbAvailabilityState.READY, "USB dongle is connected and initialized.")
             mgr == null -> setUsbState(UsbAvailabilityState.NO_DEVICE, "UsbManager is not available.")
@@ -265,12 +275,24 @@ class MainActivity : FlutterActivity() {
         }
 
         val dev = try {
-            disc.scanSupported().firstOrNull()
+            disc.scanSupported().firstOrNull { UsbDeviceFilter.canTransmit(it) }
         } catch (_: Throwable) {
             null
         }
         if (dev == null) {
-            setUsbState(UsbAvailabilityState.NO_DEVICE, "No supported USB IR dongle is attached.")
+            val hasReceiveOnly = try {
+                disc.scanSupported().any { !UsbDeviceFilter.canTransmit(it) && UsbDeviceFilter.canLearn(it) }
+            } catch (_: Throwable) {
+                false
+            }
+            if (hasReceiveOnly) {
+                setUsbState(
+                    UsbAvailabilityState.NO_DEVICE,
+                    "A USB IR receiver is attached, but this device does not support USB IR transmit."
+                )
+            } else {
+                setUsbState(UsbAvailabilityState.NO_DEVICE, "No supported USB IR dongle is attached.")
+            }
             return UsbAcquireResult(null, UsbAvailabilityState.NO_DEVICE)
         }
 
@@ -322,7 +344,9 @@ class MainActivity : FlutterActivity() {
                     "deviceId" to d.deviceId,
                     "productName" to (d.productName ?: ""),
                     "deviceName" to (d.deviceName ?: ""),
-                    "hasPermission" to (mgr?.hasPermission(d) ?: false)
+                    "hasPermission" to (mgr?.hasPermission(d) ?: false),
+                    "canTransmit" to UsbDeviceFilter.canTransmit(d),
+                    "canLearn" to UsbDeviceFilter.canLearn(d)
                 )
             } ?: emptyList()
         } catch (_: Throwable) {
@@ -398,7 +422,7 @@ class MainActivity : FlutterActivity() {
                                 setUsbState(UsbAvailabilityState.PERMISSION_REQUIRED, "USB permission is required for the attached dongle.")
                                 Log.i(TAG, "Requesting USB permission on attach...")
                                 disc.requestPermission(dev)
-                            } else {
+                            } else if (UsbDeviceFilter.canTransmit(dev)) {
                                 val opened = openUsbDevice(dev)
                                 if (opened != null) {
                                     usbTransmitter = opened
@@ -410,8 +434,13 @@ class MainActivity : FlutterActivity() {
                                     )
                                 }
                                 applyAutoSwitchIfEnabled("usb_attached_permitted")
+                            } else {
+                                refreshUsbStateSnapshot()
+                                Log.i(TAG, "Supported USB device attached for learning/receive-only: ${dev.productName}")
                             }
                         }
+                    } else {
+                        refreshUsbStateSnapshot()
                     }
                     emitTxStatus("usb_attached")
                     emitTxStatusDelayed("usb_attached_delayed", 350L)
@@ -425,6 +454,7 @@ class MainActivity : FlutterActivity() {
                     )
                     if (UsbDeviceFilter.hasKnownVidPid(dev)) {
                         usbLearningOperation?.cancelled = true
+                        usbLearningOperation?.learner?.cancel()
                         usbTransmitter?.closeSafely()
                         usbTransmitter = null
                     }
@@ -448,6 +478,13 @@ class MainActivity : FlutterActivity() {
                         applyAutoSwitchIfEnabled("usb_permission_denied")
                         emitTxStatus("usb_permission_denied")
                         emitTxStatusDelayed("usb_permission_denied_delayed", 350L)
+                        return
+                    }
+                    if (!UsbDeviceFilter.canTransmit(dev)) {
+                        refreshUsbStateSnapshot()
+                        Log.i(TAG, "USB permission granted for receive-only/learning device: ${dev.productName}")
+                        emitTxStatus("usb_permission_result")
+                        emitTxStatusDelayed("usb_permission_result_delayed", 350L)
                         return
                     }
                     val opened = openUsbDevice(dev)
@@ -992,7 +1029,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
-        WindowCompat.enableEdgeToEdge(window)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) remoteSharing?.receive(intent)
         handleControlIntent(intent)
@@ -1083,7 +1120,7 @@ class MainActivity : FlutterActivity() {
         val disc = usbDiscovery ?: return
         val mgr = usbManager ?: return
         val dev = try {
-            disc.scanSupported().firstOrNull()
+            disc.scanSupported().firstOrNull { UsbDeviceFilter.canTransmit(it) }
         } catch (_: Throwable) {
             null
         } ?: return
@@ -1205,14 +1242,18 @@ class MainActivity : FlutterActivity() {
             setUsbState(UsbAvailabilityState.PERMISSION_REQUIRED, "USB permission is required for the attached dongle.")
             Log.i(TAG, "Supported USB dongle already attached; requesting permission now...")
             disc.requestPermission(dev)
-        } else {
+        } else if (UsbDeviceFilter.canTransmit(dev)) {
             setUsbState(UsbAvailabilityState.PERMISSION_GRANTED, "USB permission is granted for the attached dongle.")
             Log.i(TAG, "Supported USB dongle already attached and already permitted.")
+        } else {
+            refreshUsbStateSnapshot()
+            Log.i(TAG, "Supported receive-only USB IR device attached and already permitted.")
         }
     }
 
     private fun openUsbDevice(device: UsbDevice): UsbIrTransmitter? {
         if (usbLearningOperation != null || usbActivityDestroyed) return null
+        if (!UsbDeviceFilter.canTransmit(device)) return null
         // Repeated attach/permission events must not try to claim our own active session.
         usbTransmitter?.let { if (it.device == device) return it }
         // Requests queued during resume share that attempt, including its failure.
@@ -1237,6 +1278,11 @@ class MainActivity : FlutterActivity() {
     private fun openElkSmartLearnerDevice(device: UsbDevice): ElkSmartUsbLearner? {
         val mgr = usbManager ?: return null
         return ElkSmartUsbLearner.open(mgr, device)
+    }
+
+    private fun openPhilipsMceLearnerDevice(device: UsbDevice): PhilipsMceUsbLearner? {
+        val mgr = usbManager ?: return null
+        return PhilipsMceUsbLearner.open(mgr, device)
     }
 
     private fun currentAudioModeOrNull(): Short? {
@@ -1313,7 +1359,7 @@ class MainActivity : FlutterActivity() {
     private fun endUsbLearningSession(operation: UsbLearningOperation, reason: String, complete: () -> Unit) {
         // Keep the handshake off the UI thread; publish ownership alongside lifecycle cleanup.
         val opened = try {
-            val dev = usbDiscovery?.scanSupported()?.firstOrNull()
+            val dev = usbDiscovery?.scanSupported()?.firstOrNull { UsbDeviceFilter.canTransmit(it) }
             if (!usbActivityDestroyed && usbLearningOperation === operation &&
                 dev != null && usbManager?.hasPermission(dev) == true) {
                 usbDiscovery?.openTransmitter(dev, deadlineMs = SystemClock.uptimeMillis() + 3000L)
@@ -1380,7 +1426,7 @@ class MainActivity : FlutterActivity() {
         val internal = internalAvailable()
         val audioSelected = currentAudioModeOrNull() != null
         val usbPresent = try {
-            usbDiscovery?.scanSupported()?.isNotEmpty() ?: false
+            usbDiscovery?.scanSupported()?.any { UsbDeviceFilter.canTransmit(it) } == true
         } catch (_: Throwable) {
             false
         }
@@ -1661,9 +1707,7 @@ class MainActivity : FlutterActivity() {
         }
 
         val dev = try {
-            disc.scanSupported().firstOrNull {
-                UsbDeviceFilter.isTiqiaaTviewFamily(it) || UsbDeviceFilter.isElkSmart(it)
-            }
+            disc.scanSupported().firstOrNull { UsbDeviceFilter.canLearn(it) }
         } catch (_: Throwable) {
             null
         }
@@ -1694,14 +1738,23 @@ class MainActivity : FlutterActivity() {
                     UsbDeviceFilter.isTiqiaaTviewFamily(sessionDevice) -> {
                         val tiqiaaLearner = openTiqiaaLearnerDevice(sessionDevice)
                         learner = tiqiaaLearner
+                        operation.learner = tiqiaaLearner
                         if (operation.cancelled) null else
                             tiqiaaLearner?.learn(timeoutMs) { operation.cancelled }?.toWireMap()
                     }
                     UsbDeviceFilter.isElkSmart(sessionDevice) -> {
                         val elkLearner = openElkSmartLearnerDevice(sessionDevice)
                         learner = elkLearner
+                        operation.learner = elkLearner
                         if (operation.cancelled) null else
                             elkLearner?.learn(timeoutMs) { operation.cancelled }?.toWireMap()
+                    }
+                    UsbDeviceFilter.isPhilipsMce(sessionDevice) -> {
+                        val philipsLearner = openPhilipsMceLearnerDevice(sessionDevice)
+                        learner = philipsLearner
+                        operation.learner = philipsLearner
+                        if (operation.cancelled) null else
+                            philipsLearner?.learn(timeoutMs) { operation.cancelled }?.toWireMap()
                     }
                     else -> null
                 }
@@ -1775,6 +1828,7 @@ class MainActivity : FlutterActivity() {
         val operation = usbLearningOperation
         // Let the worker leave its read loop and shut down the protocol serially.
         operation?.cancelled = true
+        operation?.learner?.cancel()
         audioLearningCancelRequested = true
         audioLearner?.cancel()
         // Also cancel any concurrent internal-hardware learning sessions so a
@@ -1933,6 +1987,14 @@ class MainActivity : FlutterActivity() {
     private fun handleReplayLearnedUsbSignal(call: MethodCall, result: MethodChannel.Result) {
         val family = (call.argument<String>("family") ?: "").trim().lowercase()
         val frameBase64 = (call.argument<String>("opaqueFrameBase64") ?: "").trim()
+        if (family == "philips_mce") {
+            result.error(
+                "TX_UNSUPPORTED",
+                "IR transmit is not supported for Philips MCE 0471:060C (MCE_GEN2_NO_TX in Linux mceusb).",
+                null
+            )
+            return
+        }
         if ((family != "tiqiaa" && family != "elksmart" && family != "audio") || frameBase64.isEmpty()) {
             result.error("BAD_LEARNED_SIGNAL", "Missing learned USB frame payload", null)
             return
@@ -2001,6 +2063,7 @@ class MainActivity : FlutterActivity() {
                     "tiqiaa" -> {
                         val tiqiaaLearner = openTiqiaaLearnerDevice(sessionDevice)
                         learner = tiqiaaLearner
+                        operation.learner = tiqiaaLearner
                         !operation.cancelled && tiqiaaLearner?.replayOpaqueFrame(frame) == true
                     }
                     "elksmart" -> {
@@ -2048,7 +2111,20 @@ class MainActivity : FlutterActivity() {
             result.success(false)
             return
         }
-        val dev = devices.first()
+        val txDev = devices.firstOrNull { UsbDeviceFilter.canTransmit(it) }
+        val dev = txDev ?: devices.first()
+        if (!UsbDeviceFilter.canTransmit(dev)) {
+            if (!mgr.hasPermission(dev)) {
+                setUsbState(UsbAvailabilityState.PERMISSION_REQUIRED, "USB permission is required for the attached USB IR receiver.")
+                disc.requestPermission(dev)
+            } else {
+                refreshUsbStateSnapshot()
+            }
+            emitTxStatus("usb_scan_request_receive_only")
+            emitTxStatusDelayed("usb_scan_request_receive_only_delayed", 250L)
+            result.success(true)
+            return
+        }
         if (mgr.hasPermission(dev)) {
             val opened = openUsbDevice(dev)
             if (opened != null) {

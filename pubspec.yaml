@@ -40,7 +40,7 @@ dependencies:
   dynamic_color: 1.8.1
   file_picker: ^13.4.0
   file_selector: ^1.1.0
-  font_awesome_flutter: ^10.12.0
+  font_awesome_flutter: ^11.0.0
   home_widget: ^0.10.0
   http: ^1.5.0
   image_picker: ^1.2.1

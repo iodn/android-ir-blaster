@@ -54,6 +54,10 @@ class UsbDiscoveryManager(
       Log.w(TAG, "Device is not supported by filter (vid/pid/interface constraints)")
       return null
     }
+    if (!UsbDeviceFilter.canTransmit(device)) {
+      Log.i(TAG, "Device ${device.productName} (vid=0x${device.vendorId.toString(16)} pid=0x${device.productId.toString(16)}) is supported but does not expose a transmit-capable USB IR backend")
+      return null
+    }
 
     val protocol: UsbWireProtocol = when {
       UsbDeviceFilter.isElkSmart(device) -> ElkSmartUsbProtocolFormatter()

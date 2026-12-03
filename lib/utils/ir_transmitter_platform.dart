@@ -74,6 +74,8 @@ class UsbDeviceInfo {
   final String productName;
   final String deviceName;
   final bool hasPermission;
+  final bool canTransmit;
+  final bool canLearn;
 
   const UsbDeviceInfo({
     required this.vendorId,
@@ -82,16 +84,36 @@ class UsbDeviceInfo {
     required this.productName,
     required this.deviceName,
     required this.hasPermission,
+    this.canTransmit = true,
+    this.canLearn = false,
   });
 
   factory UsbDeviceInfo.fromMap(Map<String, dynamic> m) {
+    final vendorId = (m['vendorId'] as num?)?.toInt() ?? 0;
+    final productId = (m['productId'] as num?)?.toInt() ?? 0;
+    final fallbackCanLearn = (vendorId == 0x10C4 && productId == 0x8468) ||
+        (vendorId == 0x045E && productId == 0x8468) ||
+        (vendorId == 0x045C &&
+            const <int>{
+              0x0131,
+              0x0132,
+              0x0134,
+              0x014A,
+              0x0184,
+              0x0195,
+              0x02AA,
+            }.contains(productId)) ||
+        (vendorId == 0x0471 && productId == 0x060C);
+    final fallbackCanTransmit = !(vendorId == 0x0471 && productId == 0x060C);
     return UsbDeviceInfo(
-      vendorId: (m['vendorId'] as num?)?.toInt() ?? 0,
-      productId: (m['productId'] as num?)?.toInt() ?? 0,
+      vendorId: vendorId,
+      productId: productId,
       deviceId: (m['deviceId'] as num?)?.toInt() ?? 0,
       productName: (m['productName'] as String?) ?? '',
       deviceName: (m['deviceName'] as String?) ?? '',
       hasPermission: (m['hasPermission'] as bool?) ?? false,
+      canTransmit: (m['canTransmit'] as bool?) ?? fallbackCanTransmit,
+      canLearn: (m['canLearn'] as bool?) ?? fallbackCanLearn,
     );
   }
 }

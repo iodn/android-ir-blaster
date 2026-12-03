@@ -23,7 +23,7 @@ class RemoteQrScannerActivity : Activity() {
     private var scanner: DecoratedBarcodeView? = null
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        WindowCompat.enableEdgeToEdge(window)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             fail(); return
         }

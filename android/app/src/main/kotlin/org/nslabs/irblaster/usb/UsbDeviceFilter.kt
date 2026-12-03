@@ -10,11 +10,15 @@ object UsbDeviceFilter {
   private const val ELKSMART_VID = 0x045C
   private val ELKSMART_PIDS = setOf(0x0131, 0x0132, 0x0134, 0x014A, 0x0184, 0x0195, 0x02AA)
 
+  private const val PHILIPS_MCE_VID = 0x0471
+  private const val PHILIPS_MCE_PID = 0x060C
+
   fun hasKnownVidPid(device: UsbDevice): Boolean {
     val vid = device.vendorId
     val pid = device.productId
     return isTiqiaaTviewFamily(device) ||
-      (vid == ELKSMART_VID && pid in ELKSMART_PIDS)
+      (vid == ELKSMART_VID && pid in ELKSMART_PIDS) ||
+      isPhilipsMce(device)
   }
 
   fun isSupported(device: UsbDevice): Boolean = hasKnownVidPid(device)
@@ -33,5 +37,21 @@ object UsbDeviceFilter {
 
   fun isZaZaRemoteFamily(device: UsbDevice): Boolean {
     return isTiqiaaTviewFamily(device)
+  }
+
+  fun isPhilipsMce(device: UsbDevice): Boolean {
+    val vid = device.vendorId
+    val pid = device.productId
+    return vid == PHILIPS_MCE_VID && pid == PHILIPS_MCE_PID
+  }
+
+  fun canTransmit(device: UsbDevice): Boolean {
+    // Linux mceusb marks 0471:060C as MCE_GEN2_NO_TX; do not assume TX.
+    if (isPhilipsMce(device)) return false
+    return isSupported(device)
+  }
+
+  fun canLearn(device: UsbDevice): Boolean {
+    return isTiqiaaTviewFamily(device) || isElkSmart(device) || isPhilipsMce(device)
   }
 }
