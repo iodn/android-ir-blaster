@@ -798,6 +798,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Passe Startverhalten, Rückmeldungen und Fernbedienungsansicht an.';
 
   @override
+  String get oneTapMacrosTitle => 'Makros mit einem Tippen starten';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Letzte Fernbedienung öffnen';
 
   @override

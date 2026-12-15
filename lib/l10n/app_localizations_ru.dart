@@ -791,6 +791,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Настройте запуск, отклик на касания и отображение пультов.';
 
   @override
+  String get oneTapMacrosTitle => 'Запускать макросы одним касанием';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Открывать последний пульт';
 
   @override

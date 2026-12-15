@@ -802,6 +802,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Regola l’avvio, la risposta al tocco e la visualizzazione dei telecomandi.';
 
   @override
+  String get oneTapMacrosTitle => 'Avvia le macro con un tocco';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Riapri l’ultimo telecomando';
 
   @override

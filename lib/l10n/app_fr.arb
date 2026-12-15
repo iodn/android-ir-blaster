@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Choisissez le matériel qui envoie les commandes IR",
   "interactionTitle": "Utilisation",
   "interactionSubtitle": "Réglez le démarrage, les vibrations et l’affichage des télécommandes.",
+  "oneTapMacrosTitle": "Lancer les macros en un appui",
   "autoOpenLastRemoteTitle": "Rouvrir la dernière télécommande",
   "autoOpenLastRemoteSubtitle": "Au démarrage, ouvrez la dernière télécommande utilisée. Si elle n’est plus disponible, affichez la liste.",
   "hapticFeedbackTitle": "Retour par vibration",

@@ -784,6 +784,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'اضبط بدء التطبيق واستجابته وعرض أجهزة التحكم.';
 
   @override
+  String get oneTapMacrosTitle => 'تشغيل وحدات الماكرو بنقرة واحدة';
+
+  @override
   String get autoOpenLastRemoteTitle => 'إعادة فتح آخر جهاز تحكم';
 
   @override
@@ -6387,6 +6390,9 @@ class AppLocalizationsArEg extends AppLocalizationsAr {
   @override
   String get interactionSubtitle =>
       'اضبط فتح التطبيق واستجابته وعرض أجهزة التحكم.';
+
+  @override
+  String get oneTapMacrosTitle => 'تشغيل وحدات الماكرو بضغطة واحدة';
 
   @override
   String get autoOpenLastRemoteTitle => 'فتح آخر جهاز تحكم تاني';

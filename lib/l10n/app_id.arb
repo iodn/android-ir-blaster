@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Pilih perangkat yang kirim perintah IR",
   "interactionTitle": "Perilaku aplikasi",
   "interactionSubtitle": "Atur pembukaan aplikasi, respons sentuhan, dan tampilan remote.",
+  "oneTapMacrosTitle": "Jalankan makro dengan sekali ketuk",
   "autoOpenLastRemoteTitle": "Buka kembali remote terakhir",
   "autoOpenLastRemoteSubtitle": "Saat aplikasi dibuka, buka remote yang terakhir digunakan. Jika tidak tersedia, tampilkan daftar remote.",
   "hapticFeedbackTitle": "Umpan balik getaran",

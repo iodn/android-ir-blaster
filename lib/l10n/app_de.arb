@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Wähle, welche Hardware IR-Befehle sendet",
   "interactionTitle": "Bedienung",
   "interactionSubtitle": "Passe Startverhalten, Rückmeldungen und Fernbedienungsansicht an.",
+  "oneTapMacrosTitle": "Makros mit einem Tippen starten",
   "autoOpenLastRemoteTitle": "Letzte Fernbedienung öffnen",
   "autoOpenLastRemoteSubtitle": "Öffnet beim App-Start die zuletzt verwendete Fernbedienung. Ist sie nicht verfügbar, erscheint die Liste.",
   "hapticFeedbackTitle": "Vibration",

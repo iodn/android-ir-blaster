@@ -802,6 +802,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Stel het opstartgedrag, de aanraakfeedback en de weergave van afstandsbedieningen in.';
 
   @override
+  String get oneTapMacrosTitle => 'Macro’s starten met één tik';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Laatste afstandsbediening openen';
 
   @override

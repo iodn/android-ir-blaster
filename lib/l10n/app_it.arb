@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Scegli l'hardware che invia i comandi IR",
   "interactionTitle": "Comportamento dell’app",
   "interactionSubtitle": "Regola l’avvio, la risposta al tocco e la visualizzazione dei telecomandi.",
+  "oneTapMacrosTitle": "Avvia le macro con un tocco",
   "autoOpenLastRemoteTitle": "Riapri l’ultimo telecomando",
   "autoOpenLastRemoteSubtitle": "All’avvio, apre l’ultimo telecomando usato. Se non è disponibile, mostra l’elenco dei telecomandi.",
   "hapticFeedbackTitle": "Feedback con vibrazione",

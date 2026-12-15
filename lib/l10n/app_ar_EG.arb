@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "اختر التي hardware sends IR commands",
   "interactionTitle": "سلوك التطبيق",
   "interactionSubtitle": "اضبط فتح التطبيق واستجابته وعرض أجهزة التحكم.",
+  "oneTapMacrosTitle": "تشغيل وحدات الماكرو بضغطة واحدة",
   "autoOpenLastRemoteTitle": "فتح آخر جهاز تحكم تاني",
   "autoOpenLastRemoteSubtitle": "عند فتح التطبيق، افتح آخر جهاز تحكم استخدمته. لو مش متاح، اعرض قائمة أجهزة التحكم.",
   "hapticFeedbackTitle": "اهتزاز اللمس",

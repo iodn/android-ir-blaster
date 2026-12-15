@@ -283,6 +283,7 @@
   "backAction": "Back",
   "interactionTitle": "App behavior",
   "interactionSubtitle": "Adjust startup, feedback and how remotes are displayed.",
+  "oneTapMacrosTitle": "Run macros with one tap",
   "autoOpenLastRemoteTitle": "Reopen last remote",
   "autoOpenLastRemoteSubtitle": "At startup, open the last remote you used. If unavailable, show the remote list.",
   "hapticFeedbackTitle": "Vibration feedback",

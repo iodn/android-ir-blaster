@@ -794,6 +794,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ayusin ang pagbukas ng app, pag-vibrate at hitsura ng mga remote.';
 
   @override
+  String get oneTapMacrosTitle => 'Patakbuhin ang mga macro sa isang tap';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Buksan muli ang huling remote';
 
   @override

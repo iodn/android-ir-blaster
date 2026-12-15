@@ -787,6 +787,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Adjust startup, feedback and how remotes are displayed.';
 
   @override
+  String get oneTapMacrosTitle => 'Run macros with one tap';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Reopen last remote';
 
   @override
