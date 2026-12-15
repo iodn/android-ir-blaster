@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "चुनें कौन सा हार्डवेयर भेजता है IR कमांड",
   "interactionTitle": "ऐप का व्यवहार",
   "interactionSubtitle": "ऐप खुलने का तरीका, कंपन और रिमोट का दिखना तय करें।",
+  "oneTapMacrosTitle": "एक टैप से मैक्रो चलाएँ",
   "autoOpenLastRemoteTitle": "पिछला रिमोट फिर खोलें",
   "autoOpenLastRemoteSubtitle": "ऐप खुलने पर पिछली बार इस्तेमाल किया गया रिमोट खोलें। वह उपलब्ध न हो तो रिमोट की सूची दिखाएँ।",
   "hapticFeedbackTitle": "छूने पर कंपन",

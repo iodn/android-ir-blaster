@@ -763,6 +763,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get interactionSubtitle => '시작 동작, 진동, 리모컨 표시 방식을 설정하세요.';
 
   @override
+  String get oneTapMacrosTitle => '한 번 탭하여 매크로 실행';
+
+  @override
   String get autoOpenLastRemoteTitle => '최근 리모컨 다시 열기';
 
   @override

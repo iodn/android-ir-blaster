@@ -792,6 +792,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tetapkan cara aplikasi dibuka, maklum balas sentuhan dan paparan alat kawalan jauh.';
 
   @override
+  String get oneTapMacrosTitle => 'Jalankan makro dengan satu ketikan';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Buka semula kawalan jauh terakhir';
 
   @override

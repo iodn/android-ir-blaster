@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Escolha que hardware envia controles IR",
   "interactionTitle": "Comportamento do app",
   "interactionSubtitle": "Ajuste a inicialização, a resposta ao toque e a exibição dos controles.",
+  "oneTapMacrosTitle": "Executar macros com um toque",
   "autoOpenLastRemoteTitle": "Reabrir o último controle",
   "autoOpenLastRemoteSubtitle": "Ao abrir o app, abre o último controle usado. Se não estiver disponível, mostra a lista de controles.",
   "hapticFeedbackTitle": "Resposta por vibração",

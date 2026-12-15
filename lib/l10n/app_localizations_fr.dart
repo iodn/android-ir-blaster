@@ -800,6 +800,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Réglez le démarrage, les vibrations et l’affichage des télécommandes.';
 
   @override
+  String get oneTapMacrosTitle => 'Lancer les macros en un appui';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Rouvrir la dernière télécommande';
 
   @override

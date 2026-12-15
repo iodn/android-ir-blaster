@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:irblaster_controller/l10n/app_localizations.dart';
 import 'package:irblaster_controller/models/macro_step.dart';
 import 'package:irblaster_controller/models/timed_macro.dart';
+import 'package:irblaster_controller/state/macros_state.dart';
 import 'package:irblaster_controller/utils/remote.dart';
 import 'package:irblaster_controller/widgets/macro_run_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,6 +70,25 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pump();
   }
+
+  testWidgets('one-tap macros default off and respect the saved setting',
+      (tester) async {
+    addTearDown(() => oneTapMacros.value = false);
+    await loadOneTapMacros();
+    await open(tester, [send]);
+    expect(sends, isEmpty);
+    expect(find.text('Start Macro'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    await setOneTapMacros(true);
+    oneTapMacros.value = false;
+    await loadOneTapMacros();
+    await open(tester, [send, manual, send]);
+    await tester.pumpAndSettle();
+    expect(sends, hasLength(1));
+    expect(find.text('Continue'), findsOneWidget);
+    await cancel(tester);
+  });
 
   testWidgets('send, delay, manual continue and run again execute in order',
       (tester) async {

@@ -59,6 +59,7 @@ Future<void> _startApp() async {
       RemoteOrientationController.instance.load(),
       RemoteDisplayController.instance.load(),
       StartupPrefsController.instance.load(),
+      loadOneTapMacros(),
       TransmitterPrefs.instance.load(),
       // lazy import to avoid circulars; we refer by string to keep tool happy
     ]);

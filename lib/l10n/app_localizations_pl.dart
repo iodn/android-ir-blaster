@@ -793,6 +793,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dostosuj uruchamianie, reakcję na dotyk i wygląd pilotów.';
 
   @override
+  String get oneTapMacrosTitle => 'Uruchamiaj makra jednym dotknięciem';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Otwieraj ostatni pilot';
 
   @override

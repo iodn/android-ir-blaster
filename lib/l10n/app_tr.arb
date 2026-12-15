@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Choose which donanım sends IR commands",
   "interactionTitle": "Uygulama davranışı",
   "interactionSubtitle": "Başlangıcı, dokunma geri bildirimini ve kumanda görünümünü ayarlayın.",
+  "oneTapMacrosTitle": "Makroları tek dokunuşla çalıştır",
   "autoOpenLastRemoteTitle": "Son kumandayı yeniden aç",
   "autoOpenLastRemoteSubtitle": "Uygulama açıldığında son kullanılan kumandayı açar. Kumanda yoksa listeyi gösterir.",
   "hapticFeedbackTitle": "Titreşimli geri bildirim",

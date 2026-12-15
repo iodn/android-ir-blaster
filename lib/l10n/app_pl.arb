@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Wybierz sprzęt wysyłający komendy IR",
   "interactionTitle": "Działanie aplikacji",
   "interactionSubtitle": "Dostosuj uruchamianie, reakcję na dotyk i wygląd pilotów.",
+  "oneTapMacrosTitle": "Uruchamiaj makra jednym dotknięciem",
   "autoOpenLastRemoteTitle": "Otwieraj ostatni pilot",
   "autoOpenLastRemoteSubtitle": "Przy uruchamianiu aplikacji otwórz ostatnio używany pilot. Jeśli jest niedostępny, pokaż listę pilotów.",
   "hapticFeedbackTitle": "Wibracje przy dotyku",

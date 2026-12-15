@@ -788,6 +788,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Điều chỉnh cách khởi động, phản hồi khi chạm và hiển thị điều khiển.';
 
   @override
+  String get oneTapMacrosTitle => 'Chạy macro bằng một lần chạm';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Mở lại điều khiển gần nhất';
 
   @override

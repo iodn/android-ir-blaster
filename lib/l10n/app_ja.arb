@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "IR送信に使うハードを選択",
   "interactionTitle": "動作と操作",
   "interactionSubtitle": "起動時の動作、振動、リモコンの表示を設定します。",
+  "oneTapMacrosTitle": "ワンタップでマクロを実行",
   "autoOpenLastRemoteTitle": "前回のリモコンを開く",
   "autoOpenLastRemoteSubtitle": "起動時に前回使ったリモコンを開きます。利用できない場合はリモコン一覧を表示します。",
   "hapticFeedbackTitle": "操作時の振動",

@@ -796,6 +796,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ajuste o arranque, a resposta tátil e a apresentação dos comandos.';
 
   @override
+  String get oneTapMacrosTitle => 'Executar macros com um toque';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Reabrir o último comando';
 
   @override
@@ -6476,6 +6479,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get interactionSubtitle =>
       'Ajuste a inicialização, a resposta ao toque e a exibição dos controles.';
+
+  @override
+  String get oneTapMacrosTitle => 'Executar macros com um toque';
 
   @override
   String get autoOpenLastRemoteTitle => 'Reabrir o último controle';

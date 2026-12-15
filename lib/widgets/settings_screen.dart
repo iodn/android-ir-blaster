@@ -1168,6 +1168,16 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
             const Divider(height: 1),
+            ValueListenableBuilder<bool>(
+              valueListenable: oneTapMacros,
+              builder: (context, enabled, _) => SwitchListTile.adaptive(
+                secondary: const Icon(Icons.touch_app_rounded),
+                title: Text(context.l10n.oneTapMacrosTitle),
+                value: enabled,
+                onChanged: setOneTapMacros,
+              ),
+            ),
+            const Divider(height: 1),
             const AutomationSettingsTile(),
             const Divider(height: 1),
             AnimatedBuilder(

@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Kies welke hardware IR-opdrachten verzendt",
   "interactionTitle": "Bediening",
   "interactionSubtitle": "Stel het opstartgedrag, de aanraakfeedback en de weergave van afstandsbedieningen in.",
+  "oneTapMacrosTitle": "Macro’s starten met één tik",
   "autoOpenLastRemoteTitle": "Laatste afstandsbediening openen",
   "autoOpenLastRemoteSubtitle": "Open bij het starten de laatst gebruikte afstandsbediening. Is die niet meer beschikbaar, toon dan de lijst.",
   "hapticFeedbackTitle": "Trilfeedback",

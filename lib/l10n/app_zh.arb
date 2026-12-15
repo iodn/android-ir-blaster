@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "选择用于发送红外命令的硬件",
   "interactionTitle": "应用行为",
   "interactionSubtitle": "调整启动方式、触控反馈和遥控器显示。",
+  "oneTapMacrosTitle": "单击运行宏",
   "autoOpenLastRemoteTitle": "重新打开上次的遥控器",
   "autoOpenLastRemoteSubtitle": "启动应用时打开上次使用的遥控器。若该遥控器不可用，则显示遥控器列表。",
   "hapticFeedbackTitle": "振动反馈",

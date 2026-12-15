@@ -758,6 +758,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get interactionSubtitle => '起動時の動作、振動、リモコンの表示を設定します。';
 
   @override
+  String get oneTapMacrosTitle => 'ワンタップでマクロを実行';
+
+  @override
   String get autoOpenLastRemoteTitle => '前回のリモコンを開く';
 
   @override

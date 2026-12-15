@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Escolha que hardware envia comandos IR",
   "interactionTitle": "Comportamento da app",
   "interactionSubtitle": "Ajuste o arranque, a resposta tátil e a apresentação dos comandos.",
+  "oneTapMacrosTitle": "Executar macros com um toque",
   "autoOpenLastRemoteTitle": "Reabrir o último comando",
   "autoOpenLastRemoteSubtitle": "Ao iniciar a aplicação, abre o último comando utilizado. Se não estiver disponível, mostra a lista de comandos.",
   "hapticFeedbackTitle": "Resposta por vibração",

@@ -783,6 +783,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'ปรับการเริ่มแอป การสั่นตอบสนอง และการแสดงรีโมต';
 
   @override
+  String get oneTapMacrosTitle => 'เรียกใช้มาโครด้วยการแตะครั้งเดียว';
+
+  @override
   String get autoOpenLastRemoteTitle => 'เปิดรีโมตล่าสุดอีกครั้ง';
 
   @override

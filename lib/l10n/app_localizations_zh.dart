@@ -732,6 +732,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get interactionSubtitle => '调整启动方式、触控反馈和遥控器显示。';
 
   @override
+  String get oneTapMacrosTitle => '单击运行宏';
+
+  @override
   String get autoOpenLastRemoteTitle => '重新打开上次的遥控器';
 
   @override

@@ -791,6 +791,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Atur pembukaan aplikasi, respons sentuhan, dan tampilan remote.';
 
   @override
+  String get oneTapMacrosTitle => 'Jalankan makro dengan sekali ketuk';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Buka kembali remote terakhir';
 
   @override

@@ -793,6 +793,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Başlangıcı, dokunma geri bildirimini ve kumanda görünümünü ayarlayın.';
 
   @override
+  String get oneTapMacrosTitle => 'Makroları tek dokunuşla çalıştır';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Son kumandayı yeniden aç';
 
   @override

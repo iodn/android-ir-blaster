@@ -792,6 +792,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऐप खुलने का तरीका, कंपन और रिमोट का दिखना तय करें।';
 
   @override
+  String get oneTapMacrosTitle => 'एक टैप से मैक्रो चलाएँ';
+
+  @override
   String get autoOpenLastRemoteTitle => 'पिछला रिमोट फिर खोलें';
 
   @override

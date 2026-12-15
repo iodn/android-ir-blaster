@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:irblaster_controller/l10n/app_localizations.dart';
 import 'package:irblaster_controller/state/haptics.dart';
+import 'package:irblaster_controller/state/macros_state.dart';
 import 'package:irblaster_controller/state/orientation_pref.dart';
 import 'package:irblaster_controller/state/remote_display_prefs.dart';
 import 'package:irblaster_controller/state/remotes_state.dart' as state;
@@ -135,6 +136,17 @@ void main() {
         expect(controller.autoOpenLastRemote, value);
         final prefs = await SharedPreferences.getInstance();
         expect(prefs.getBool('startup_auto_open_last_remote_v1'), value);
+      }
+      final macroTile =
+          find.widgetWithText(SwitchListTile, l10n.oneTapMacrosTitle);
+      expect(tester.widget<SwitchListTile>(macroTile).value, isFalse);
+      for (final enabled in [true, false]) {
+        await tester.ensureVisible(macroTile);
+        await tester.pumpAndSettle();
+        await tester.tap(macroTile);
+        await tester.pumpAndSettle();
+        await loadOneTapMacros();
+        expect(oneTapMacros.value, enabled);
       }
       for (final value in [
         l10n.flipRemoteDefaultTitle,

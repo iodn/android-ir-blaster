@@ -1506,6 +1506,12 @@ abstract class AppLocalizations {
   /// **'Adjust startup, feedback and how remotes are displayed.'**
   String get interactionSubtitle;
 
+  /// No description provided for @oneTapMacrosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run macros with one tap'**
+  String get oneTapMacrosTitle;
+
   /// No description provided for @autoOpenLastRemoteTitle.
   ///
   /// In en, this message translates to:

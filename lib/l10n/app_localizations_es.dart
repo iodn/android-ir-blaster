@@ -797,6 +797,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ajusta el inicio, la respuesta táctil y la vista de los mandos.';
 
   @override
+  String get oneTapMacrosTitle => 'Ejecutar macros con un toque';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Reabrir el último mando';
 
   @override

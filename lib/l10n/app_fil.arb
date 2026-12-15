@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Piliin ang which hardware sends IR commands",
   "interactionTitle": "Paggamit ng app",
   "interactionSubtitle": "Ayusin ang pagbukas ng app, pag-vibrate at hitsura ng mga remote.",
+  "oneTapMacrosTitle": "Patakbuhin ang mga macro sa isang tap",
   "autoOpenLastRemoteTitle": "Buksan muli ang huling remote",
   "autoOpenLastRemoteSubtitle": "Sa pagbukas ng app, buksan ang huling ginamit na remote. Kung wala na ito, ipakita ang listahan ng mga remote.",
   "hapticFeedbackTitle": "Panginginig sa pagpindot",

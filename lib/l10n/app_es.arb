@@ -189,6 +189,7 @@
   "irTransmitterSubtitle": "Elige qué hardware envía comandos IR",
   "interactionTitle": "Uso de la app",
   "interactionSubtitle": "Ajusta el inicio, la respuesta táctil y la vista de los mandos.",
+  "oneTapMacrosTitle": "Ejecutar macros con un toque",
   "autoOpenLastRemoteTitle": "Reabrir el último mando",
   "autoOpenLastRemoteSubtitle": "Al iniciar la app, abre el último mando usado. Si no está disponible, muestra la lista de mandos.",
   "hapticFeedbackTitle": "Vibración al tocar",

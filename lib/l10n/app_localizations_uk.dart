@@ -792,6 +792,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Налаштуйте запуск, відгук на дотик і відображення пультів.';
 
   @override
+  String get oneTapMacrosTitle => 'Запускати макроси одним дотиком';
+
+  @override
   String get autoOpenLastRemoteTitle => 'Відкривати останній пульт';
 
   @override
