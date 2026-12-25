@@ -519,6 +519,37 @@ data: 9000 4500 560 560
     }
   });
 
+  test('LIRC codes start with the highest bit unless REVERSE is set', () {
+    const cases = <String, String>{
+      'SPACE_ENC|CONST_LENGTH': '00100000110111110001000011101111',
+      'SPACE_ENC|REVERSE|CONST_LENGTH': '11110111000010001111101100000100',
+    };
+    for (final entry in cases.entries) {
+      final preview = analyzeImportedText(
+        lircConfig.replaceFirst('SPACE_ENC|CONST_LENGTH', entry.key),
+        filename: 'tv.lircd.conf',
+        fallbackRemoteName: fallbackRemoteName,
+        fallbackButtonLabel: fallbackButtonLabel,
+      );
+      final signal = previewIRButton(preview.remotes.single.buttons.single);
+
+      expect(signal.frequencyHz, 38000, reason: entry.key);
+      expect(
+        signal.pattern.take(67),
+        [
+          9000,
+          4500,
+          for (final bit in entry.value.split('')) ...[
+            560,
+            bit == '1' ? 1690 : 560,
+          ],
+          560,
+        ],
+        reason: entry.key,
+      );
+    }
+  });
+
   test('LIRC RC5 imports its field bit as the seventh command bit', () {
     const input = '''
 begin remote

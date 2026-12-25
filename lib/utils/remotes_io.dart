@@ -2409,13 +2409,8 @@ String? _encodeLircSpaceEncToRaw({
     }
   }
 
-  final bool lsbFirst = _lircShouldUseLsbFirst(
-    flags: f,
-    header: header,
-    one: one,
-    zero: zero,
-    codeBits: codeBits,
-  );
+  // LIRC sends the most significant bit first unless REVERSE is set.
+  final bool lsbFirst = f.contains('REVERSE');
 
   if (preDataBits != null && preDataBits > 0 && preData != null) {
     _appendSpaceEncBits(
@@ -2481,42 +2476,6 @@ String? _encodeLircSpaceEncToRaw({
   return hasConstantFrameGap && fullFrameRepeats > 0
       ? List.filled(fullFrameRepeats + 1, raw).join(' ')
       : raw;
-}
-
-bool _lircShouldUseLsbFirst({
-  required String flags,
-  required List<int>? header,
-  required List<int>? one,
-  required List<int>? zero,
-  required int codeBits,
-}) {
-  if (flags.contains('REVERSE')) return true;
-
-  // LIRC JVC values already encode the transmitted bit order.
-  if (codeBits == 16 && _looksJvc(header)) return false;
-
-  if (header == null || one == null || zero == null) return false;
-  if (header.length != 2 || one.length != 2 || zero.length != 2) return false;
-
-  final int hm = header[0];
-  final int hs = header[1];
-  final int om = one[0];
-  final int os = one[1];
-  final int zm = zero[0];
-  final int zs = zero[1];
-
-  final bool headerLikeNec =
-      hm >= 8000 && hm <= 10000 && hs >= 3500 && hs <= 5500;
-  final bool marksLikeNec = (om >= 350 && om <= 800) &&
-      (zm >= 350 && zm <= 800) &&
-      (om - zm).abs() <= 250;
-  final bool spacesDifferent = (os - zs).abs() >= 400;
-
-  if (headerLikeNec && marksLikeNec && spacesDifferent && codeBits >= 8) {
-    return true;
-  }
-
-  return false;
 }
 
 void _appendSpaceEncBits({
